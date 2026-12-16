@@ -19,49 +19,112 @@ body {
     padding: 0 20px;
 }
 
-/* Hero Section */
+/* Engraved waves */
 .hero {
-    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-    color: white;
-    padding: 80px 20px;
-    text-align: center;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-.hero-content {
-    max-width: 800px;
-    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 44px;
+    width: min(1060px, 100% - 40px);
+    margin: 22px auto 0;
+    padding: 52px 12px;
+    border-radius: 13px;
+    background: url("assets/waves.svg") center / 100% 100% no-repeat,
+                linear-gradient(114deg, #e5f1ff, #fff 46%);
+    box-shadow: 0 0 0 1px #152c4012, 0 3px 7px #12223d07;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    color: #0b2348;
 }
 
 .profile-photo {
-    width: 180px;
-    height: 180px;
+    flex: none;
+    display: block;
+    width: 192px;
+    height: 192px;
+    border: 0;
     border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 0 6px white, 0 9px 22px #16296a25;
+    cursor: pointer;
+}
+
+.profile-photo:focus-visible {
+    outline: 3px solid #164baa;
+    outline-offset: 7px;
+}
+
+.profile-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: inherit;
     object-fit: cover;
-    border: 5px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-    margin-bottom: 24px;
+    object-position: 50% 25%;
 }
 
 .hero h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 16px;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-size: 3.375rem;
+    line-height: 1.06;
+    letter-spacing: -0.045em;
 }
 
-.tagline {
-    font-size: 1.5rem;
-    font-weight: 500;
-    margin-bottom: 12px;
-    opacity: 0.98;
+.hero .subtitle {
+    margin: 14px 0 0;
+    color: #164baa;
+    font-size: 1.3125rem;
+    font-weight: 570;
+    line-height: 1.37;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+}
+
+.hero .tagline {
+    margin: 9px 0 0;
+    color: #455772;
+    font-size: 1.0625rem;
+    font-weight: 430;
     line-height: 1.4;
+    letter-spacing: -0.013em;
+    text-wrap: balance;
 }
 
-.subtitle {
-    font-size: 1.2rem;
-    font-weight: 400;
-    opacity: 0.9;
+@media (max-width: 800px) {
+    .hero {
+        flex-direction: column;
+        width: calc(100% - 28px);
+        padding: 24px 12px 26px;
+        gap: 17px;
+        text-align: center;
+        margin-top: 16px;
+        /* Keep the waves at portrait height even when the title wraps. */
+        background-image: url("assets/waves-mobile.svg"), linear-gradient(114deg, #e5f1ff, #fff 46%);
+        background-size: 100% 300px, cover;
+        background-position: top center;
+    }
+
+    .profile-photo {
+        width: 119px;
+        height: 119px;
+        box-shadow: 0 0 0 4px white, 0 5px 12px #16296a18;
+    }
+
+    .hero h1 {
+        font-size: clamp(1.875rem, 8.8vw, 2.375rem);
+        letter-spacing: -0.04em;
+    }
+
+    .hero .subtitle {
+        margin: 9px auto 0;
+        font-size: 1rem;
+        letter-spacing: -0.015em;
+        max-width: 25em;
+    }
+
+    .hero .tagline {
+        margin: 7px auto 0;
+        font-size: 0.875rem;
+        max-width: 24em;
+    }
 }
 
 /* Profile layout */
@@ -69,7 +132,7 @@ body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 22px;
-    margin: 42px 0;
+    margin: 22px 0;
 }
 
 p {
@@ -341,7 +404,7 @@ figcaption {
 
     .cards-grid {
         gap: 16px;
-        margin: 30px 0;
+        margin: 16px 0;
     }
 
     .card {
@@ -548,11 +611,6 @@ figcaption {
     margin: 0;
 }
 
-/* Profile photo clickable */
-.profile-photo {
-    cursor: pointer;
-}
-
 /* Private Section */
 .private-header {
     display: flex;
@@ -621,28 +679,4 @@ footer {
     padding: 40px 0;
     color: #6b7280;
     font-size: 0.95rem;
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .hero {
-        padding: 60px 20px;
-    }
-
-    .profile-photo {
-        width: 150px;
-        height: 150px;
-    }
-
-    .hero h1 {
-        font-size: 2.2rem;
-    }
-    
-    .tagline {
-        font-size: 1.2rem;
-    }
-
-    .subtitle {
-        font-size: 1rem;
-    }
 }
